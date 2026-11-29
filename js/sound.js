@@ -1,6 +1,6 @@
 /* Âm thanh: hiệu ứng tạo bằng mã (Web Audio), nhạc nền tạo bằng mã, giọng đọc tiếng Việt.
-   Giọng đọc ưu tiên: (1) tệp ghi âm assets/audio/<mã lời thoại>.mp3 nếu có; (2) giọng tiếng Việt của trình duyệt;
-   (3) không có giọng: chỉ hiện chữ. Không dùng nhạc, giọng nói có bản quyền của bên thứ ba. */
+   Giọng đọc: giọng tiếng Việt có sẵn của trình duyệt (Microsoft Edge có mạng có giọng tự nhiên);
+   máy không có giọng thì lời thoại chỉ hiện chữ. Học liệu không kèm tệp ghi âm, không dùng nhạc, giọng nói của bên thứ ba. */
 'use strict';
 
 var AmThanh = (function () {
@@ -103,7 +103,8 @@ var AmThanh = (function () {
     }, 60);
   }
 
-  /* Đọc một lời thoại. Trả về Promise khi đọc xong (hoặc ngay nếu tắt tiếng / không có giọng). */
+  /* Đọc một lời thoại bằng giọng tiếng Việt của trình duyệt (nếu máy có). Trả về Promise khi đọc xong
+     (hoặc ngay nếu tắt tiếng / máy không có giọng – khi đó lời thoại chỉ hiện chữ). */
   function doc(ma, loi, nv) {
     dung();
     return new Promise(function (ketThuc) {
@@ -112,23 +113,7 @@ var AmThanh = (function () {
       var me = { audio: null, utter: null, xong: null };
       me.xong = function () { if (daXong) return; daXong = true; if (dangDoc === me) dangDoc = null; ketThuc(true); };
       dangDoc = me;
-      var daChuyen = false;
-      var thuTTS = function () {
-        if (daChuyen) return; daChuyen = true; me.audio = null;
-        if (dangDoc !== me) return;
-        if (cai.giong === 'file') { me.xong(); return; }
-        docTTS(loi, ma, nv, me.xong);
-      };
-      if (ma && (cai.giong === 'auto' || cai.giong === 'file')) {
-        var a = new Audio();
-        me.audio = a;
-        a.preload = 'auto';
-        a.onended = me.xong;
-        a.onerror = thuTTS;
-        a.src = 'assets/audio/' + ma + '.mp3';
-        var p = a.play();
-        if (p && p.catch) p.catch(thuTTS);
-      } else thuTTS();
+      docTTS(loi, ma, nv, me.xong);
     });
   }
 

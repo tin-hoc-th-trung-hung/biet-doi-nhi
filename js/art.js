@@ -217,13 +217,12 @@ var Ve = (function () {
     g.font = '600 26px ' + FONT; g.fillStyle = '#1d6fb8'; g.fillText('Học liệu “Biệt đội nhí – Làm chủ AI, an toàn trên không gian số” • Tin học 5', W / 2, 184);
     g.fillStyle = '#c2410c'; g.font = '900 96px ' + FONT; g.fillText('CHỨNG NHẬN', W / 2, 300);
     g.fillStyle = '#b8860b'; g.font = '800 54px ' + FONT; g.fillText('CÔNG DÂN SỐ THÔNG MINH', W / 2, 372);
-    g.fillStyle = '#334155'; g.font = '500 32px ' + FONT; g.fillText('Trao cho', W / 2, 440);
     var ten = (d.ten || '').trim();
     g.fillStyle = '#0b2a63';
-    if (ten) { var tk = vuaKhit(g, ten, 900, 1, 64, 36, '800 {c}px ' + FONT); g.fillText(tk.dong[0], W / 2, 512); }
-    else { g.strokeStyle = '#94a3b8'; g.lineWidth = 2; g.setLineDash([6, 8]); g.beginPath(); g.moveTo(W / 2 - 360, 512); g.lineTo(W / 2 + 360, 512); g.stroke(); g.setLineDash([]); }
+    if (ten) { var tk = vuaKhit(g, ten, 900, 1, 64, 36, '800 {c}px ' + FONT); g.fillText(tk.dong[0], W / 2, 478); }
+    else { g.strokeStyle = '#94a3b8'; g.lineWidth = 2; g.setLineDash([6, 8]); g.beginPath(); g.moveTo(W / 2 - 360, 478); g.lineTo(W / 2 + 360, 478); g.stroke(); g.setLineDash([]); }
     g.fillStyle = '#334155'; g.font = '500 30px ' + FONT;
-    g.fillText('đã hoàn thành ' + d.soNV + '/5 nhiệm vụ của Biệt đội nhí với ' + d.diem + '/' + THONG_TIN.tongDiem + ' điểm', W / 2, 578);
+    g.fillText('đã hoàn thành ' + d.soNV + '/5 nhiệm vụ của Biệt đội nhí với ' + d.diem + '/' + THONG_TIN.tongDiem + ' điểm', W / 2, 552);
     // 5 huy hiệu vẽ bằng canvas
     var bx = W / 2 - 2 * 210;
     NHIEM_VU.forEach(function (nv, k) {
@@ -245,7 +244,9 @@ var Ve = (function () {
     g.fillText('Trung Hưng, ngày ' + new Date().toLocaleDateString('vi-VN'), W / 2 + 230, 990);
     g.font = '600 26px ' + FONT; g.fillText('Giáo viên', W / 2 + 230, 1030);
     g.font = '400 18px ' + FONT; g.fillStyle = '#64748b';
-    g.fillText('Chứng nhận do học liệu tạo tự động, không lưu thông tin học sinh.', W / 2 - 250, 1050);
+    g.fillText('Chứng nhận do học liệu tạo tự động, không lưu thông tin học sinh.', W / 2 - 230, 1018);
+    // dòng bản quyền ở dưới cùng
+    if (THONG_TIN.banQuyen) { g.font = '600 20px ' + FONT; g.fillStyle = '#0b2a63'; g.fillText(THONG_TIN.banQuyen, W / 2 - 230, 1052); }
     return cv;
   }
 
@@ -326,17 +327,20 @@ var Ve = (function () {
       var dl = chiaDong(g, x[1], 560); dl.slice(0, 2).forEach(function (s2, k) { g.fillText(s2, cx + 120, y + (dl.length > 1 ? 52 + k * 42 : 72)); });
     });
     // chân poster: thông điệp + QR
-    var yb = 3130;
-    g.fillStyle = 'rgba(255,200,61,.12)'; bo(g, 140, yb, 1700, 300, 40); g.fill();
-    g.strokeStyle = 'rgba(255,200,61,.6)'; g.lineWidth = 4; bo(g, 140, yb, 1700, 300, 40); g.stroke();
+    var yb = 3110;
+    g.fillStyle = 'rgba(255,200,61,.12)'; bo(g, 140, yb, 1700, 240, 40); g.fill();
+    g.strokeStyle = 'rgba(255,200,61,.6)'; g.lineWidth = 4; bo(g, 140, yb, 1700, 240, 40); g.stroke();
     g.fillStyle = '#ffc83d'; g.font = 'italic 700 48px ' + FONT;
-    ['“Công nghệ giúp em học tốt hơn. AI giúp em sáng tạo hơn.', 'Nhưng chính em quyết định dùng công nghệ', 'thông minh, an toàn và có trách nhiệm.”'].forEach(function (s3, k) { g.fillText(s3, 190, yb + 92 + k * 72); });
+    ['“Công nghệ giúp em học tốt hơn. AI giúp em sáng tạo hơn.', 'Nhưng chính em quyết định dùng công nghệ', 'thông minh, an toàn và có trách nhiệm.”'].forEach(function (s3, k) { g.fillText(s3, 190, yb + 74 + k * 62); });
     // ô mã QR vuông 340 x 340
     g.fillStyle = '#fff'; bo(g, 1960, 3110, 340, 340, 24); g.fill();
     if (d.qr) { g.imageSmoothingEnabled = false; g.drawImage(d.qr, 1975, 3125, 310, 310); g.imageSmoothingEnabled = true; }
     else { g.strokeStyle = '#0b1e3f'; g.setLineDash([16, 12]); g.lineWidth = 6; g.strokeRect(1990, 3140, 280, 280); g.setLineDash([]); g.fillStyle = '#0b1e3f'; g.textAlign = 'center'; g.font = '800 40px ' + FONT; g.fillText('MÃ QR', 2130, 3270); g.font = '500 28px ' + FONT; g.fillText('trang web học liệu', 2130, 3315); g.textAlign = 'left'; }
-    g.textAlign = 'center'; g.fillStyle = '#b6cdef'; g.font = '500 34px ' + FONT;
-    g.fillText(d.url ? 'Quét mã QR hoặc truy cập: ' + d.url : 'Quét mã QR để trải nghiệm học liệu trên máy tính, máy tính bảng, điện thoại', W / 2, H - 22);
+    // dưới khung thông điệp: địa chỉ truy cập và dòng bản quyền (cách mép dưới khoảng 5 mm khi in)
+    g.textAlign = 'left'; g.fillStyle = '#b6cdef';
+    var u1 = vuaKhit(g, d.url ? 'Quét mã QR hoặc truy cập: ' + d.url : 'Quét mã QR để trải nghiệm học liệu trên máy tính, máy tính bảng, điện thoại', 1760, 1, 32, 20, '500 {c}px ' + FONT);
+    g.font = '500 ' + u1.co + 'px ' + FONT; g.fillText(u1.dong[0], 150, 3398);
+    if (THONG_TIN.banQuyen) { g.fillStyle = '#ffe27a'; g.font = '700 34px ' + FONT; g.fillText(THONG_TIN.banQuyen, 150, 3446); }
     return cv;
   }
 

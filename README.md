@@ -13,11 +13,11 @@ Bài học nền tảng: *Bài 5. Bản quyền nội dung thông tin* – tích
 ## Sử dụng
 - Mở `index.html` bằng Chrome hoặc Edge (chạy được khi không có mạng), hoặc truy cập địa chỉ GitHub Pages của kho này.
 - Phím tắt: **F** toàn màn hình · **M** bật/tắt âm thanh · **H** trang chủ · **B** bản đồ.
-- Giọng đọc: tệp MP3 trong `assets/audio` (nếu có) hoặc giọng tiếng Việt của trình duyệt (Microsoft Edge có mạng).
+- Giọng đọc: giọng tiếng Việt có sẵn của trình duyệt (Microsoft Edge có mạng); máy không có giọng thì lời thoại chỉ hiện chữ.
 
 ## An toàn và bản quyền
 - Không đăng nhập, không thu thập dữ liệu học sinh, không kết nối công cụ AI trực tuyến; câu trả lời “AI” trong Nhiệm vụ 3 là mô phỏng do giáo viên soạn.
 - Nhân vật, bối cảnh: tạo bằng công cụ AI tạo ảnh theo mô tả của giáo viên; biểu tượng, âm thanh, chứng nhận, mã QR: tạo bằng mã của học liệu. Không dùng thư viện, phông chữ hay nhạc của bên thứ ba.
 - Nội dung câu hỏi, lời thoại nằm trong `js/data.js` – giáo viên có thể điều chỉnh.
 
-© 2026 Trường Tiểu học Trung Hưng – dùng cho mục đích giáo dục.
+Copyright © Nguyễn Thị Thu Hồng – Trường TH Trung Hưng. Dùng cho mục đích giáo dục.

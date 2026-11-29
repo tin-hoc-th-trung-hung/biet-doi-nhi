@@ -75,6 +75,7 @@ html.nhung .mo-rieng { display: inline-flex; }
 /* ---------- Bố cục chung ---------- */
 main { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 22px 18px 40px; min-height: calc(100vh - var(--thanh) - 70px); outline: none; }
 footer { position: relative; z-index: 1; text-align: center; color: var(--chu-nhat); font-size: 13px; padding: 14px 16px 26px; }
+footer .ban-quyen { display: inline-block; margin-top: 4px; color: var(--chu); font-weight: 600; }
 .kinh { background: var(--kinh); border: 1px solid var(--vien); border-radius: var(--bo); box-shadow: var(--bong); backdrop-filter: blur(8px); }
 .the { padding: 22px; }
 .luoi { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }

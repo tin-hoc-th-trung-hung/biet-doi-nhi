@@ -160,7 +160,7 @@
         var d = dong[i];
         noi(d.ai, d.tu, d.loi, d.id);
         var cuoi = i === dong.length - 1;
-        var ds = [{ chu: ic('soundOn') + '<span class="an-nho"> Nghe lại</span>', nhan: 'Nghe lại', ham: function () { AmThanh.doc(d.id, d.loi, d.ai); } }];
+        var ds = [];
         if (!cuoi) ds.push({ chu: ic('skip') + '<span class="an-nho"> Bỏ qua</span>', nhan: 'Bỏ qua lời thoại', ham: function () { AmThanh.dung(); i = dong.length; xong(true); } });
         ds.push({ chu: (cuoi ? (nutCuoi || 'Tiếp tục') : 'Tiếp') + ' ' + ic('next'), chinh: true, ham: function () { AmThanh.dung(); i++; hien(); } });
         nutThoai(ds);
@@ -169,14 +169,15 @@
     });
   }
   var PHAN_UNG_MAY = { dung: ['Hừm… lại đúng nữa rồi!', 'Ối! Không lừa được bạn rồi!'], sai: ['Hí hí, mắc bẫy rồi! Thử lại đi!', 'Hí hí! Đọc kỹ lại nào!'] };
-  function phanUng(dan, dung, giaiThich, ma) {
+  /* Phản hồi sau mỗi lựa chọn: lời khen/nhắc ngẫu nhiên + lời giải thích (đọc bằng giọng của trình duyệt nếu có) */
+  function phanUng(dan, dung, giaiThich) {
     var tu, loi;
     if (dan === 'may') { tu = dung ? 'boiroi' : 'tinhnghich'; loi = ngauNhien(dung ? PHAN_UNG_MAY.dung : PHAN_UNG_MAY.sai); }
     else { tu = dung ? 'chucmung' : (dan === 'vinh' ? 'boiroi' : 'suynghi'); loi = ngauNhien(dung ? PHAN_HOI.dung : PHAN_HOI.sai); }
     var full = loi + (giaiThich ? ' ' + giaiThich : '');
     noi(dan, tu, full, null, false);
-    if (AmThanh.cai.docGiaiThich) AmThanh.doc(ma || null, full, dan);
-    nutThoai([{ chu: ic('soundOn') + '<span class="an-nho"> Nghe lại</span>', nhan: 'Nghe lại', ham: function () { AmThanh.doc(ma || null, full, dan); } }]);
+    if (AmThanh.cai.docGiaiThich) AmThanh.doc(null, full, dan);
+    nutThoai([]);
   }
 
   /* ---------- Định tuyến ---------- */
@@ -193,7 +194,8 @@
     try { main.focus({ preventScroll: true }); } catch (e) { }
     window.scrollTo(0, 0);
   }
-  function datNen(bg) { document.body.style.setProperty('--scene', bg ? 'url("assets/bg/' + bg + '.webp")' : 'none'); }
+  // đường dẫn tuyệt đối: trình duyệt Chromium tính url() trong biến CSS theo thư mục css/ (sẽ thành css/assets/bg/… – không có tệp)
+  function datNen(bg) { document.body.style.setProperty('--scene', bg ? 'url("' + new URL('assets/bg/' + bg + '.webp', location.href).href + '")' : 'none'); }
   function di(h) { if (location.hash === h) dieuHuong(); else location.hash = h; }
 
   /* ---------- Trang chủ ---------- */
@@ -828,26 +830,28 @@
       var c = AmThanh.cai, coGiong = AmThanh.coGiongVi();
       h.innerHTML = '<div class="cai-dat">' +
         '<div class="dong"><div><b>Âm thanh</b><div class="nho">Bật/tắt toàn bộ giọng đọc và hiệu ứng (phím M).</div></div><label class="cong-tac"><input type="checkbox" id="cdBat" ' + (c.bat ? 'checked' : '') + '><span></span></label></div>' +
-        '<div class="dong"><div><b>Giọng đọc lời thoại</b><div class="nho">' + (coGiong ? 'Giọng tiếng Việt của trình duyệt: ' + esc(AmThanh.tenGiong()) : 'Trình duyệt này chưa có giọng tiếng Việt. Dùng Microsoft Edge (có mạng) hoặc chép tệp ghi âm vào thư mục assets/audio.') + '</div></div>' +
-        '<select id="cdGiong"><option value="auto">Tự động (tệp ghi âm → giọng trình duyệt)</option><option value="file">Chỉ tệp ghi âm</option><option value="tts">Chỉ giọng trình duyệt</option><option value="off">Tắt giọng đọc (chỉ hiện chữ)</option></select></div>' +
+        '<div class="dong"><div><b>Giọng đọc lời thoại</b><div class="nho">' + (coGiong ? 'Giọng tiếng Việt của trình duyệt: ' + esc(AmThanh.tenGiong()) : 'Trình duyệt này chưa có giọng tiếng Việt: lời thoại chỉ hiện chữ. Dùng Microsoft Edge (có mạng) để nghe giọng đọc.') + '</div></div>' +
+        '<select id="cdGiong"><option value="auto">Giọng tiếng Việt của trình duyệt</option><option value="off">Tắt giọng đọc (chỉ hiện chữ)</option></select></div>' +
         '<div class="dong"><div><b>Tốc độ đọc</b></div><select id="cdToc"><option value="0.85">Chậm</option><option value="1">Vừa</option><option value="1.15">Nhanh</option></select></div>' +
         '<div class="dong"><div><b>Tự đọc phản hồi, giải thích</b><div class="nho">Tắt khi cả lớp làm trên nhiều máy để phòng máy đỡ ồn.</div></div><label class="cong-tac"><input type="checkbox" id="cdGT" ' + (c.docGiaiThich ? 'checked' : '') + '><span></span></label></div>' +
         '<div class="dong"><div><b>Nhạc nền nhẹ</b><div class="nho">Nhạc tạo bằng mã, không có bản quyền bên thứ ba.</div></div><label class="cong-tac"><input type="checkbox" id="cdNhac" ' + (c.nhac ? 'checked' : '') + '><span></span></label></div>' +
         '<div class="dong"><div><b>Chữ lớn (trình chiếu)</b></div><label class="cong-tac"><input type="checkbox" id="cdChu" ' + (document.documentElement.classList.contains('chu-lon') ? 'checked' : '') + '><span></span></label></div>' +
         '<div class="dong"><div><b>Thử giọng</b></div><button class="nut phu nho-nut" id="cdThu">' + ic('soundOn') + ' Nghe Bibi</button></div>' +
         '<div class="dong"><div><b>Đặt lại hành trình</b><div class="nho">Xóa điểm, huy hiệu trên máy này để nhóm khác dùng.</div></div><button class="nut phu nho-nut" id="cdDatLai">' + ic('refresh') + ' Đặt lại</button></div></div>';
-      $('#cdGiong').value = c.giong; $('#cdToc').value = String(c.toc);
+      $('#cdGiong').value = c.giong === 'off' ? 'off' : 'auto'; $('#cdToc').value = String(c.toc);
       $('#cdBat').addEventListener('change', function (e) { c.bat = e.target.checked; if (!c.bat) { AmThanh.dung(); AmThanh.batNhac(false); c.nhac = $('#cdNhac').checked; } else if (c.nhac) AmThanh.batNhac(true); luuCai(); capNhatThanh(); });
       $('#cdGiong').addEventListener('change', function (e) { c.giong = e.target.value; luuCai(); });
       $('#cdToc').addEventListener('change', function (e) { c.toc = parseFloat(e.target.value); luuCai(); });
       $('#cdGT').addEventListener('change', function (e) { c.docGiaiThich = e.target.checked; luuCai(); });
       $('#cdNhac').addEventListener('change', function (e) { AmThanh.batNhac(e.target.checked); luuCai(); });
       $('#cdChu').addEventListener('change', function (e) { document.documentElement.classList.toggle('chu-lon', e.target.checked); luuCai(); });
-      $('#cdThu').addEventListener('click', function () { AmThanh.moKhoa(); AmThanh.doc('kd-1', MO_DAU.thoai[0].loi, 'bibi').then(function (co) { if (!co) thongBao('Âm thanh hoặc giọng đọc đang tắt.'); }); if (!AmThanh.coGiongVi()) thongBao('Máy chưa có giọng tiếng Việt: nếu thư mục assets/audio có tệp kd-1.mp3 thì sẽ phát tệp đó.'); });
+      $('#cdThu').addEventListener('click', function () { AmThanh.moKhoa(); AmThanh.doc(null, MO_DAU.thoai[0].loi, 'bibi').then(function (co) { if (!co) thongBao('Âm thanh hoặc giọng đọc đang tắt.'); }); if (!AmThanh.coGiongVi()) thongBao('Máy chưa có giọng tiếng Việt: lời thoại chỉ hiện chữ. Mở bằng Microsoft Edge (có mạng) để nghe giọng đọc.'); });
       $('#cdDatLai').addEventListener('click', datLai);
     },
     'qr': function (h) {
-      var macDinh = /^https?:/.test(location.protocol) ? location.href.split('#')[0] : '';
+      // đang chạy trên mạng thật: lấy địa chỉ trang; chạy ngoại tuyến hoặc trên máy (localhost): dùng địa chỉ đã đăng trong data.js
+      var trenMang = /^https?:/.test(location.protocol) && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+      var macDinh = trenMang ? location.href.split('#')[0] : (THONG_TIN.diaChiWeb || '');
       h.innerHTML = '<div class="qr-vung"><canvas id="cvQR" width="600" height="600" aria-label="Mã QR"></canvas><div>' +
         '<p>Dán địa chỉ trang web sau khi đăng lên mạng (GitHub Pages hoặc Google Sites) để tạo mã QR in lên poster. Mã QR được tạo ngay trên máy, không gửi dữ liệu đi đâu.</p>' +
         '<div class="truong"><label for="qrUrl">Địa chỉ trang web</label><input id="qrUrl" type="text" placeholder="https://..." value="' + esc(macDinh) + '"></div>' +
@@ -890,7 +894,7 @@
         '<tr><td>6 bối cảnh: Thành phố số, Bảo tàng sáng tạo, Kho báu bí mật, Thám tử AI, Cây cầu văn minh, Xưởng sáng tạo</td><td>Tạo bằng công cụ AI tạo ảnh (ChatGPT) theo mô tả của giáo viên.</td><td>Như trên.</td></tr>' +
         '<tr><td>Biểu tượng, khiên, huy hiệu, thẻ tuyên truyền, chứng nhận, mã QR</td><td>Vẽ bằng mã lập trình của học liệu.</td><td>Như trên.</td></tr>' +
         '<tr><td>Hiệu ứng âm thanh, nhạc nền</td><td>Tạo bằng mã (Web Audio), không dùng nhạc có bản quyền.</td><td>Như trên.</td></tr>' +
-        '<tr><td>Giọng đọc</td><td>Giọng tiếng Việt có sẵn của trình duyệt hoặc tệp ghi âm do giáo viên tạo (không dùng giọng thật của học sinh).</td><td>Như trên.</td></tr>' +
+        '<tr><td>Giọng đọc</td><td>Giọng tiếng Việt có sẵn của trình duyệt (nếu máy có); học liệu không kèm tệp ghi âm, không dùng giọng thật của học sinh.</td><td>Như trên.</td></tr>' +
         '<tr><td>Nội dung bài học, câu hỏi, lời thoại</td><td>Giáo viên biên soạn trên cơ sở SGK Tin học 5 (Kết nối tri thức với cuộc sống), có AI hỗ trợ gợi ý; giáo viên kiểm duyệt.</td><td>Như trên.</td></tr>' +
         '<tr><td>Mã nguồn website (HTML, CSS, JavaScript)</td><td>Giáo viên xây dựng với sự hỗ trợ của AI lập trình; không dùng thư viện bên ngoài.</td><td>Như trên.</td></tr></tbody></table></div>' +
         '<p style="margin-top:14px"><b>Nguyên tắc dùng AI có trách nhiệm trong sản phẩm:</b> con người quyết định nội dung; mọi nội dung do AI hỗ trợ đều được giáo viên kiểm tra; không đưa dữ liệu học sinh vào công cụ AI; không mô phỏng người thật; không sử dụng hình ảnh, logo chính thức khi chưa được phép.</p>' +

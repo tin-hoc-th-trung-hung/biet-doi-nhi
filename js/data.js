@@ -17,7 +17,11 @@ var THONG_TIN = {
   namHoc: '2026 – 2027',
   phienBan: '2.0 (28/11/2026)',
   khauHieu: 'Học thông minh – Sáng tạo có trách nhiệm – An toàn trong thế giới số',
-  tongDiem: 200
+  tongDiem: 200,
+  // Địa chỉ đã đăng (GitHub Pages): Góc giáo viên dùng làm sẵn cho mã QR, poster khi mở bản ngoại tuyến
+  diaChiWeb: 'https://tin-hoc-th-trung-hung.github.io/biet-doi-nhi/',
+  // Dòng bản quyền: chân trang, chân giấy chứng nhận, chân poster
+  banQuyen: 'Copyright © Nguyễn Thị Thu Hồng – Trường TH Trung Hưng'
 };
 
 /* Nhân vật: ảnh tại assets/nv/<ma>-<tu-the>.webp; thiếu tư thế thì dùng assets/nv/<ma>.webp */
